@@ -1,0 +1,14 @@
+screenshot-perfect-main/
+college-event-registration/
+prepmate/
+node_modules/
+**/node_modules/
+.env
+**/.env
+dist/
+**/dist/
+.cache/
+**/.cache/
+coverage/
+**/coverage/
+*.log
