@@ -20,10 +20,11 @@ export function signAuthToken({ id, role }) {
 
 export function setAuthCookies(res, token) {
   const isProd = process.env.NODE_ENV === 'production';
+  const sameSite = isProd ? 'none' : 'lax';
   res.cookie(COOKIE_NAME, token, {
     httpOnly: true,
     secure: isProd,
-    sameSite: 'lax',
+    sameSite,
     maxAge: 7 * 24 * 60 * 60 * 1000,
     path: '/',
   });
@@ -32,7 +33,7 @@ export function setAuthCookies(res, token) {
   res.cookie(CSRF_COOKIE_NAME, csrfToken, {
     httpOnly: false,
     secure: isProd,
-    sameSite: 'lax',
+    sameSite,
     maxAge: 7 * 24 * 60 * 60 * 1000,
     path: '/',
   });
@@ -48,7 +49,7 @@ export function ensureCsrfCookie(req, res) {
   res.cookie(CSRF_COOKIE_NAME, csrfToken, {
     httpOnly: false,
     secure: isProd,
-    sameSite: 'lax',
+    sameSite: isProd ? 'none' : 'lax',
     maxAge: 7 * 24 * 60 * 60 * 1000,
     path: '/',
   });
@@ -57,16 +58,17 @@ export function ensureCsrfCookie(req, res) {
 
 export function clearAuthCookies(res) {
   const isProd = process.env.NODE_ENV === 'production';
+  const sameSite = isProd ? 'none' : 'lax';
   res.clearCookie(COOKIE_NAME, {
     httpOnly: true,
     secure: isProd,
-    sameSite: 'lax',
+    sameSite,
     path: '/',
   });
   res.clearCookie(CSRF_COOKIE_NAME, {
     httpOnly: false,
     secure: isProd,
-    sameSite: 'lax',
+    sameSite,
     path: '/',
   });
 }
